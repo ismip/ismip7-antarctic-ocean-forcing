@@ -29,6 +29,9 @@ jobs:
           environment-name: docs
           init-shell: bash
           cache-environment: true
+          # dev-spec.txt is passed via create-args, so its contents are not part of
+          # the default cache key
+          cache-environment-key: docs-${{ hashFiles('dev-spec.txt') }}
           condarc: |
             channels:
               - conda-forge
